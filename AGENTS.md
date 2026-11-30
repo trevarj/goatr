@@ -73,6 +73,9 @@ following fresh full-control HC pairing. Old peer grants do not imply that conse
 - `flake.lock` retains nixpkgs `767b0d3ec98a143ad9ed7dfc0d5553510ac27133`
   and rust-overlay `e60029353d0c48d216bc4b065168ccd4079c166f` unchanged.
   Retain both Cargo locks and existing shared iroh/rustls provenance checks.
+- The read-Git manifest retains the Git `.drv` for provenance without
+  depending on its transitive build outputs. Keep the runtime closure rooted
+  at the Git package output; routine GC may delete unrelated build outputs.
 
 ## Upstream Zagal maintenance
 

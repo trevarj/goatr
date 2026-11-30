@@ -201,7 +201,7 @@
                     system = system;
                     package = {
                       output = "${readGit}";
-                      derivation = readGit.drvPath;
+                      derivation = builtins.unsafeDiscardOutputDependency readGit.drvPath;
                       version = readGit.version;
                       source = {
                         url = readGit.src.url;
